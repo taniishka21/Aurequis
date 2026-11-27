@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AUREQIS Options Chain CSV Schema",
+  "description": "Documented CSV schema for historical equity options chain data.",
+  "required_columns": [
+    "Date",
+    "Symbol",
+    "Expiry",
+    "Strike",
+    "Option Type",
+    "Last Price",
+    "Volume",
+    "Open Interest",
+    "Implied Volatility"
+  ],
+  "rules": {
+    "Date": "Observation date (YYYY-MM-DD).",
+    "Symbol": "Underlying equity ticker.",
+    "Expiry": "Option contract expiration date (YYYY-MM-DD), must be >= Date.",
+    "Strike": "Finite numeric > 0.",
+    "Option Type": "CALL or PUT (case-insensitive normalized).",
+    "Last Price": "Finite numeric >= 0.",
+    "Volume": "Finite numeric >= 0.",
+    "Open Interest": "Finite numeric >= 0.",
+    "Implied Volatility": "Finite numeric >= 0 (e.g., 0.24 for 24% annualized IV)."
+  }
+}

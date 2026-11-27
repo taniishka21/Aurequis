@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AUREQIS Equity OHLCV CSV Schema",
+  "description": "Documented CSV schema for historical equity OHLCV ingestion. Missing values are never silently imputed.",
+  "required_columns": ["Date", "Symbol", "Open", "High", "Low", "Close", "Volume"],
+  "optional_columns": ["Adjusted Close"],
+  "rules": {
+    "Date": "ISO-8601 date (YYYY-MM-DD) or parseable calendar date. Must not be future-dated relative to upload or duplicated per Symbol.",
+    "Symbol": "Non-empty equity ticker string (uppercase normalized).",
+    "Open": "Finite numeric > 0.",
+    "High": "Finite numeric > 0, and High >= max(Open, Close) and High >= Low.",
+    "Low": "Finite numeric > 0, and Low <= min(Open, Close) and Low <= High.",
+    "Close": "Finite numeric > 0.",
+    "Adjusted Close": "Optional finite numeric > 0.",
+    "Volume": "Finite numeric >= 0."
+  }
+}
