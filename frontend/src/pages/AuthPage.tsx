@@ -123,7 +123,7 @@ export const AuthPage: React.FC = () => {
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Ananya Deshmukh"
+                      placeholder="e.g. Tanishka Deshpande"
                       className="w-full rounded border border-slate-700 bg-[#070B12] py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
                       required
                     />
