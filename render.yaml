@@ -1,8 +1,7 @@
 services:
   - type: web
     name: aureqis-backend
-    env: python
-    runtime: python-3.12.10
+    runtime: python
     rootDir: backend
     buildCommand: "pip install --upgrade pip && pip install -r requirements.txt && alembic upgrade head"
     startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
@@ -10,7 +9,7 @@ services:
     autoDeploy: false
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.10
+        value: 3.12.8
       - key: ENVIRONMENT
         value: production
       - key: DEBUG
@@ -22,7 +21,7 @@ services:
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        value: "https://aureqis.netlify.app,http://localhost:5173"
+        value: "*"
       - key: RATE_LIMIT_PER_MINUTE
         value: "180"
       - key: MAX_UPLOAD_MB
